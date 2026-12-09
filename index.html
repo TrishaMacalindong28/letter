@@ -6,134 +6,161 @@
 <title>For Ali. ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg1: #1a0712;
-    --bg2: #2d0d20;
-    --rose: #ff7fa5;
-    --rose-soft: #ffb3c7;
-    --text: #fff5f7;
-    --muted: #f2c4d3;
-    --glass: rgba(255,255,255,.07);
-    --border: rgba(255,255,255,.16);
+    --bg: #050505;
+    --surface: #0e0e0e;
+    --text: #f5f5f5;
+    --muted: #8a8a8a;
+    --line: rgba(255,255,255,.12);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; min-height: 100vh; padding: 24px;
     font-family: 'Inter', system-ui, sans-serif; color: var(--text); text-align: center;
-    background: linear-gradient(160deg, var(--bg2), var(--bg1));
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(255,255,255,.07), transparent 45%),
+      radial-gradient(circle at 90% 100%, rgba(255,255,255,.05), transparent 40%);
     display: flex; align-items: center; justify-content: center;
     overflow-x: hidden;
   }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; opacity: .25;
+    -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle at center, #000 0%, transparent 70%);
+  }
 
-  /* Soft animated glow orbs */
-  .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .45; z-index: 0; pointer-events: none; animation: drift 14s ease-in-out infinite alternate; }
-  .orb.a { width: 380px; height: 380px; background: #ff4f8b; top: -100px; left: -100px; }
-  .orb.b { width: 320px; height: 320px; background: #8a3ffc; bottom: -80px; right: -80px; animation-delay: -6s; opacity: .3; }
-  .orb.c { width: 240px; height: 240px; background: #ff9a6b; top: 50%; left: 60%; animation-delay: -3s; opacity: .2; }
+  .orb { position: fixed; border-radius: 50%; filter: blur(110px); opacity: .18; z-index: 0; pointer-events: none; background: #fff; animation: drift 16s ease-in-out infinite alternate; }
+  .orb.a { width: 360px; height: 360px; top: -120px; left: -120px; }
+  .orb.b { width: 300px; height: 300px; bottom: -100px; right: -100px; animation-delay: -6s; opacity: .12; }
+  .orb.c { width: 200px; height: 200px; top: 50%; left: 60%; animation-delay: -3s; opacity: .07; }
   @keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
 
   .hearts-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-  .heart { position: absolute; bottom: -60px; opacity: 0; animation: floatUp linear infinite; }
+  .heart { position: absolute; bottom: -60px; opacity: 0; color: #fff; animation: floatUp linear infinite; }
   @keyframes floatUp {
     0% { transform: translateY(0) rotate(0); opacity: 0; }
-    10% { opacity: .85; }
+    10% { opacity: .5; }
     100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
   }
 
   .card {
-    position: relative; z-index: 1; width: 100%; max-width: 720px; padding: 44px 32px;
-    border-radius: 32px; background: var(--glass);
-    border: 1px solid var(--border);
-    -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
-    box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+    position: relative; z-index: 1; width: 100%; max-width: 720px; padding: 52px 36px;
+    border-radius: 28px; background: rgba(18,18,18,.65);
+    border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(28px) saturate(120%); backdrop-filter: blur(28px) saturate(120%);
+    box-shadow: 0 40px 100px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
     animation: cardIn .9s cubic-bezier(.2,.8,.2,1) both;
   }
+  .card.wide { max-width: 1180px; padding: 40px 32px; }
   @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } }
 
   h1 {
-    margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+    margin: 0 0 12px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
     font-size: clamp(28px, 6vw, 42px); line-height: 1.2; letter-spacing: -.5px;
-    background: linear-gradient(135deg, #fff, var(--rose-soft) 60%, var(--rose));
+    background: linear-gradient(180deg, #fff, #9a9a9a);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hint { color: var(--muted); margin: 0 0 26px; font-size: 15px; letter-spacing: .3px; }
+  .hint { color: var(--muted); margin: 0 0 28px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
 
   .lock-icon {
-    width: 84px; height: 84px; margin: 0 auto 20px; display: grid; place-items: center;
-    font-size: 38px; border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255,127,165,.25), rgba(255,255,255,.05));
-    border: 1px solid var(--border);
-    box-shadow: 0 0 40px rgba(255,127,165,.35);
-    animation: pulse 2.6s ease-in-out infinite;
+    width: 80px; height: 80px; margin: 0 auto 24px; display: grid; place-items: center;
+    font-size: 32px; border-radius: 50%;
+    background: #111; border: 1px solid var(--line);
+    box-shadow: 0 0 0 8px rgba(255,255,255,.03), 0 0 40px rgba(255,255,255,.08);
+    filter: grayscale(1);
+    animation: pulse 2.8s ease-in-out infinite;
   }
-  @keyframes pulse { 50% { transform: scale(1.07); box-shadow: 0 0 60px rgba(255,127,165,.55); } }
+  @keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(255,255,255,.03), 0 0 60px rgba(255,255,255,.15); } }
 
   input[type=password], input[type=text] {
-    padding: 15px 20px; border-radius: 16px; border: 1px solid var(--border);
-    background: rgba(0,0,0,.28); color: #fff; font: 500 18px 'Inter', sans-serif;
+    padding: 15px 20px; border-radius: 14px; border: 1px solid var(--line);
+    background: #0a0a0a; color: #fff; font: 500 18px 'Inter', sans-serif;
     text-align: center; letter-spacing: 4px; width: 260px; max-width: 100%;
     outline: none; transition: border-color .25s, box-shadow .25s;
   }
-  input::placeholder { letter-spacing: 1px; color: rgba(255,255,255,.4); font-size: 15px; }
-  input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(255,127,165,.2); }
+  input::placeholder { letter-spacing: 1px; color: rgba(255,255,255,.35); font-size: 14px; }
+  input:focus { border-color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.1); }
 
   .button {
-    border: 0; padding: 14px 28px; border-radius: 16px; font: 600 16px 'Inter', sans-serif;
-    color: #4b1029; background: linear-gradient(135deg, var(--rose-soft), var(--rose));
-    cursor: pointer; transition: transform .2s, box-shadow .2s;
-    box-shadow: 0 10px 24px rgba(255,127,165,.35);
+    border: 1px solid #fff; padding: 14px 28px; border-radius: 14px; font: 600 15px 'Inter', sans-serif;
+    color: #000; background: #fff; cursor: pointer; letter-spacing: .3px;
+    transition: transform .2s, box-shadow .2s, background .2s, color .2s;
   }
-  .button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255,127,165,.5); }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,255,255,.18); }
   .button:active { transform: translateY(0) scale(.98); }
-  .ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
-  .ghost:hover { background: rgba(255,255,255,.12); box-shadow: none; }
+  .ghost { background: transparent; color: #fff; border: 1px solid var(--line); }
+  .ghost:hover { background: rgba(255,255,255,.08); border-color: #fff; box-shadow: none; }
 
   .hidden { display: none; }
   .fade-in { animation: fadeIn .8s ease both; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } }
 
-  #error { color: #ff9ab5; min-height: 24px; margin: 14px 0 0; font-size: 14px; }
+  #error { color: #bdbdbd; min-height: 24px; margin: 14px 0 0; font-size: 14px; }
   .shake { animation: shake .4s; }
   @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 
-  #letter {
-    min-height: 200px; font-size: 18px; line-height: 1.9; text-align: left; margin: 20px 0 26px;
-    padding: 24px 26px; border-radius: 20px;
-    background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.1);
-    font-family: 'Playfair Display', Georgia, serif; font-weight: 500;
+  /* Three-column layout: left photos | letter | right photos */
+  .layout {
+    display: grid; grid-template-columns: 210px minmax(0, 1fr) 210px;
+    gap: 28px; align-items: start;
   }
-  .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--rose); vertical-align: middle; margin-left: 2px; animation: blink .8s steps(1) infinite; }
+  .side { display: flex; flex-direction: column; gap: 22px; align-items: stretch; }
+  .center { min-width: 0; }
+
+  #musicButton { width: 100%; padding: 12px 10px; font-size: 14px; }
+
+  #letter {
+    min-height: 200px; font-size: 18px; line-height: 1.9; text-align: left; margin: 22px 0 28px;
+    padding: 28px; border-radius: 18px;
+    background: var(--surface); border: 1px solid var(--line);
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: #eaeaea;
+  }
+  .cursor { display: inline-block; width: 2px; height: 1.1em; background: #fff; vertical-align: middle; margin-left: 2px; animation: blink .8s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin: 28px 0; }
   figure {
-    margin: 0; background: rgba(255,255,255,.95); padding: 10px 10px 14px; border-radius: 14px; color: #3a1226;
-    box-shadow: 0 12px 30px rgba(0,0,0,.4); transform: rotate(var(--tilt));
+    margin: 0; background: #fafafa; padding: 8px 8px 12px; border-radius: 12px; color: #111;
+    box-shadow: 0 16px 40px rgba(0,0,0,.6); transform: rotate(var(--tilt));
     transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
     animation: fadeIn .8s ease both;
   }
-  figure:nth-child(2) { animation-delay: .15s; }
-  figure:nth-child(3) { animation-delay: .3s; }
-  figure:hover { transform: rotate(0) scale(1.05); box-shadow: 0 18px 40px rgba(0,0,0,.5); }
-  figure img { width: 100%; height: 190px; object-fit: cover; display: block; border-radius: 8px; background: #eee; }
-  figcaption { margin-top: 10px; font-size: 14px; font-weight: 500; }
+  .side figure:nth-of-type(2) { animation-delay: .15s; }
+  .side figure:nth-of-type(3) { animation-delay: .3s; }
+  figure:hover { transform: rotate(0) scale(1.05); box-shadow: 0 22px 50px rgba(0,0,0,.7); }
+  /* Photos stay in full color */
+  figure img { width: 100%; height: 170px; object-fit: cover; display: block; border-radius: 6px; background: #ddd; filter: none; }
+  figcaption { margin-top: 8px; font-size: 12.5px; font-weight: 500; }
 
   #surprise {
     font-family: 'Playfair Display', Georgia, serif; font-style: italic;
-    font-size: clamp(18px, 4vw, 24px); line-height: 1.6; color: #ffd7e4;
-    margin: 18px auto 22px; min-height: 40px; max-width: 560px;
+    font-size: clamp(18px, 4vw, 24px); line-height: 1.6; color: #e5e5e5;
+    margin: 18px auto 24px; min-height: 40px; max-width: 560px;
   }
   #surprise.pop { animation: pop .6s cubic-bezier(.2,.9,.3,1.3); }
   @keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } }
 
   .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 22px; }
+    #leftSide { order: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    #musicButton { grid-column: 1 / -1; }
+    .center { order: 2; }
+    #rightSide { order: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    figure img { height: 110px; }
+  }
   @media (max-width: 480px) {
-    .card { padding: 32px 20px; border-radius: 26px; }
+    .card, .card.wide { padding: 32px 16px; border-radius: 24px; }
     #letter { font-size: 16px; padding: 18px; }
+    figure { padding: 5px 5px 8px; }
+    figure img { height: 90px; }
+    figcaption { font-size: 11px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -144,9 +171,7 @@
 <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
 <div class="hearts-layer" id="heartsLayer"></div>
 
-
-<main class="card">
-  <!-- Password screen -->
+<main class="card" id="card">
   <section id="lockScreen">
     <div class="lock-icon">🔒</div>
     <h1>This letter is just for you, Ali.</h1>
@@ -157,67 +182,60 @@
     <p id="error"></p>
   </section>
 
-
-  <!-- Letter screen -->
   <section id="letterScreen" class="hidden">
-    <h1>A letter for you, baby!</h1>
-    <div id="letter"></div>
+    <div class="layout">
+      <aside class="side" id="leftSide">
+        <button class="button ghost" id="musicButton">♪ Play music</button>
+      </aside>
 
+      <div class="center">
+        <h1>A letter for you, baby!</h1>
+        <div id="letter"></div>
+        <p id="surprise"></p>
+        <div class="row">
+          <button class="button" id="surpriseButton">Click for a surprise ⋆.ೃ</button>
+        </div>
+      </div>
 
-    <div class="gallery" id="gallery"></div>
-
-
-    <p id="surprise"></p>
-    <div class="row">
-      <button class="button" id="surpriseButton">Click for a surprise ⋆.ೃ</button>
-      <button class="button ghost" id="musicButton">♪ Play music</button>
+      <aside class="side" id="rightSide"></aside>
     </div>
   </section>
 </main>
 
-
 <audio id="music" src="your-song.mp3" loop preload="auto"></audio>
-
 
 <script>
   /* ========== EDIT THIS SECTION ========== */
   const PASSWORD = "051126";                 // not case-sensitive
   const PASSWORD_HINT = "Hint: Our special date (MMDDYY)"; // shown on the lock screen
 
-
   const yourName = "ali.♡";
   const senderName = "wan.";
 
-
   const letterText = `Dear ${yourName},
-
 
 hi, baby! 
 
-
 hope this letter finds you smiling. i just wanted to take a moment to tell you how much you mean to me.
-
 
 thankyouuu kasi palagi kang nandiyan para sa’kin. salamat sa lahat ng effort, sa oras, sa pag-intindi, at sa pagmamahal na binibigay mo araw-araw. sobrang saya ko na ikaw yung kasama ko sa journey na ’to.
 
-
 kahit minsan hindi madali at kahit hindi tayo laging magkasama, pipiliin pa rin kita araw-araw. sana marami pa tayong monthsaries at soon anniversaries na sabay nating ice-celebrate, at sana matupad natin lahat ng mga plano at pangarap natin.
 
-
 mag-iingat ka po palagi, baby. kumain ka lagi on time, kahit laging tanghali na nagigising, magpahinga kapag pagod ka, at lagi mong tandaan na may taong sobrang proud sa’yo at nagmamahal sa’yo nang buong-buo. mahal na mahal kita, baby.
-
 
 forever grateful for you,
 ${senderName}`;
 
-
-  // Add, remove, or reorder photos here. Files go in a folder named "photos".
+  // First 3 go on the LEFT, last 3 go on the RIGHT. Files go in a folder named "photos".
   const photos = [
     { src: "photos/us1.jpg", caption: "Our first picture together." },
     { src: "photos/us2.jpg", caption: "That silly day." },
-    { src: "photos/us3.jpg", caption: "My favorite." }
+    { src: "photos/us3.jpg", caption: "My favorite." },
+    { src: "photos/us4.jpg", caption: "MAHAL" },
+    { src: "photos/us5.jpg", caption: "KITA" },
+    { src: "photos/us6.jpg", caption: "PALAGI." }
   ];
-
 
   const surprises = [
     "You are my favorite person. ♡",
@@ -237,19 +255,16 @@ ${senderName}`;
   ];
   /* ======================================= */
 
-
   const $ = id => document.getElementById(id);
   const music = $("music");
   let surpriseIndex = 0, typing = false;
 
-
   $("hintText").textContent = PASSWORD_HINT;
-
 
   function createHeart() {
     const h = document.createElement("span");
     h.className = "heart";
-    h.textContent = ["♡","♡","💕","💗","🩷"][Math.floor(Math.random() * 5)];
+    h.textContent = ["♡","♡","♥","✦","♡"][Math.floor(Math.random() * 5)];
     h.style.left = Math.random() * 100 + "vw";
     h.style.fontSize = 14 + Math.random() * 24 + "px";
     h.style.animationDuration = 8 + Math.random() * 8 + "s";
@@ -259,10 +274,10 @@ ${senderName}`;
   for (let i = 0; i < 16; i++) setTimeout(createHeart, i * 300);
   setInterval(createHeart, 800);
 
-
   function buildGallery() {
-    $("gallery").innerHTML = "";
-    photos.forEach((p, i) => {
+    $("leftSide").querySelectorAll("figure").forEach(f => f.remove());
+    $("rightSide").innerHTML = "";
+    photos.slice(0, 6).forEach((p, i) => {
       const fig = document.createElement("figure");
       fig.style.setProperty("--tilt", (i % 2 ? 2 : -2) + "deg");
       const img = document.createElement("img");
@@ -272,10 +287,9 @@ ${senderName}`;
       const cap = document.createElement("figcaption");
       cap.textContent = p.caption;
       fig.append(img, cap);
-      $("gallery").appendChild(fig);
+      (i < 3 ? $("leftSide") : $("rightSide")).appendChild(fig);
     });
   }
-
 
   function typeLetter() {
     if (typing) return;
@@ -288,10 +302,10 @@ ${senderName}`;
     }, 35);
   }
 
-
   function tryUnlock() {
     if ($("passwordInput").value.trim().toLowerCase() === PASSWORD.toLowerCase()) {
       $("lockScreen").classList.add("hidden");
+      $("card").classList.add("wide");
       $("letterScreen").classList.remove("hidden");
       $("letterScreen").classList.add("fade-in");
       buildGallery();
@@ -306,10 +320,8 @@ ${senderName}`;
     }
   }
 
-
   $("unlockButton").addEventListener("click", tryUnlock);
   $("passwordInput").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
-
 
   $("surpriseButton").addEventListener("click", () => {
     const s = $("surprise");
@@ -318,7 +330,6 @@ ${senderName}`;
     surpriseIndex = (surpriseIndex + 1) % surprises.length;
     for (let i = 0; i < 12; i++) setTimeout(createHeart, i * 90);
   });
-
 
   $("musicButton").addEventListener("click", () => {
     if (music.paused) { music.play(); $("musicButton").textContent = "♪ Pause music"; }
