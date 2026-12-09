@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Ali. ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #1a0712;
+    --bg2: #2d0d20;
+    --rose: #ff7fa5;
+    --rose-soft: #ffb3c7;
+    --text: #fff5f7;
+    --muted: #f2c4d3;
+    --glass: rgba(255,255,255,.07);
+    --border: rgba(255,255,255,.16);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px;
+    font-family: 'Inter', system-ui, sans-serif; color: var(--text); text-align: center;
+    background: linear-gradient(160deg, var(--bg2), var(--bg1));
+    display: flex; align-items: center; justify-content: center;
+    overflow-x: hidden;
+  }
+
+  /* Soft animated glow orbs */
+  .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .45; z-index: 0; pointer-events: none; animation: drift 14s ease-in-out infinite alternate; }
+  .orb.a { width: 380px; height: 380px; background: #ff4f8b; top: -100px; left: -100px; }
+  .orb.b { width: 320px; height: 320px; background: #8a3ffc; bottom: -80px; right: -80px; animation-delay: -6s; opacity: .3; }
+  .orb.c { width: 240px; height: 240px; background: #ff9a6b; top: 50%; left: 60%; animation-delay: -3s; opacity: .2; }
+  @keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
+
+  .hearts-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .heart { position: absolute; bottom: -60px; opacity: 0; animation: floatUp linear infinite; }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    10% { opacity: .85; }
+    100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+
+  .card {
+    position: relative; z-index: 1; width: 100%; max-width: 720px; padding: 44px 32px;
+    border-radius: 32px; background: var(--glass);
+    border: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+    animation: cardIn .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+
+  h1 {
+    margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+    font-size: clamp(28px, 6vw, 42px); line-height: 1.2; letter-spacing: -.5px;
+    background: linear-gradient(135deg, #fff, var(--rose-soft) 60%, var(--rose));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hint { color: var(--muted); margin: 0 0 26px; font-size: 15px; letter-spacing: .3px; }
+
+  .lock-icon {
+    width: 84px; height: 84px; margin: 0 auto 20px; display: grid; place-items: center;
+    font-size: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,127,165,.25), rgba(255,255,255,.05));
+    border: 1px solid var(--border);
+    box-shadow: 0 0 40px rgba(255,127,165,.35);
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(1.07); box-shadow: 0 0 60px rgba(255,127,165,.55); } }
+
+  input[type=password], input[type=text] {
+    padding: 15px 20px; border-radius: 16px; border: 1px solid var(--border);
+    background: rgba(0,0,0,.28); color: #fff; font: 500 18px 'Inter', sans-serif;
+    text-align: center; letter-spacing: 4px; width: 260px; max-width: 100%;
+    outline: none; transition: border-color .25s, box-shadow .25s;
+  }
+  input::placeholder { letter-spacing: 1px; color: rgba(255,255,255,.4); font-size: 15px; }
+  input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(255,127,165,.2); }
+
+  .button {
+    border: 0; padding: 14px 28px; border-radius: 16px; font: 600 16px 'Inter', sans-serif;
+    color: #4b1029; background: linear-gradient(135deg, var(--rose-soft), var(--rose));
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 10px 24px rgba(255,127,165,.35);
+  }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(255,127,165,.5); }
+  .button:active { transform: translateY(0) scale(.98); }
+  .ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+  .ghost:hover { background: rgba(255,255,255,.12); box-shadow: none; }
+
+  .hidden { display: none; }
+  .fade-in { animation: fadeIn .8s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } }
+
+  #error { color: #ff9ab5; min-height: 24px; margin: 14px 0 0; font-size: 14px; }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+  #letter {
+    min-height: 200px; font-size: 18px; line-height: 1.9; text-align: left; margin: 20px 0 26px;
+    padding: 24px 26px; border-radius: 20px;
+    background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.1);
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 500;
+  }
+  .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--rose); vertical-align: middle; margin-left: 2px; animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin: 28px 0; }
+  figure {
+    margin: 0; background: rgba(255,255,255,.95); padding: 10px 10px 14px; border-radius: 14px; color: #3a1226;
+    box-shadow: 0 12px 30px rgba(0,0,0,.4); transform: rotate(var(--tilt));
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+    animation: fadeIn .8s ease both;
+  }
+  figure:nth-child(2) { animation-delay: .15s; }
+  figure:nth-child(3) { animation-delay: .3s; }
+  figure:hover { transform: rotate(0) scale(1.05); box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  figure img { width: 100%; height: 190px; object-fit: cover; display: block; border-radius: 8px; background: #eee; }
+  figcaption { margin-top: 10px; font-size: 14px; font-weight: 500; }
+
+  #surprise {
+    font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+    font-size: clamp(18px, 4vw, 24px); line-height: 1.6; color: #ffd7e4;
+    margin: 18px auto 22px; min-height: 40px; max-width: 560px;
+  }
+  #surprise.pop { animation: pop .6s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } }
+
+  .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 480px) {
+    .card { padding: 32px 20px; border-radius: 26px; }
+    #letter { font-size: 16px; padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="hearts-layer" id="heartsLayer"></div>
+
+
+<main class="card">
+  <!-- Password screen -->
+  <section id="lockScreen">
+    <div class="lock-icon">🔒</div>
+    <h1>This letter is just for you, Ali.</h1>
+    <p class="hint" id="hintText"></p>
+    <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="off" />
+    <br><br>
+    <button class="button" id="unlockButton">Unlock </button>
+    <p id="error"></p>
+  </section>
+
+
+  <!-- Letter screen -->
+  <section id="letterScreen" class="hidden">
+    <h1>A letter for you, baby!</h1>
+    <div id="letter"></div>
+
+
+    <div class="gallery" id="gallery"></div>
+
+
+    <p id="surprise"></p>
+    <div class="row">
+      <button class="button" id="surpriseButton">Click for a surprise ⋆.ೃ</button>
+      <button class="button ghost" id="musicButton">♪ Play music</button>
+    </div>
+  </section>
+</main>
+
+
+<audio id="music" src="your-song.mp3" loop preload="auto"></audio>
+
+
+<script>
+  /* ========== EDIT THIS SECTION ========== */
+  const PASSWORD = "051126";                 // not case-sensitive
+  const PASSWORD_HINT = "Hint: Our special date (MMDDYY)"; // shown on the lock screen
+
+
+  const yourName = "ali.♡";
+  const senderName = "wan.";
+
+
+  const letterText = `Dear ${yourName},
+
+
+hi, baby! 
+
+
+hope this letter finds you smiling. i just wanted to take a moment to tell you how much you mean to me.
+
+
+thankyouuu kasi palagi kang nandiyan para sa’kin. salamat sa lahat ng effort, sa oras, sa pag-intindi, at sa pagmamahal na binibigay mo araw-araw. sobrang saya ko na ikaw yung kasama ko sa journey na ’to.
+
+
+kahit minsan hindi madali at kahit hindi tayo laging magkasama, pipiliin pa rin kita araw-araw. sana marami pa tayong monthsaries at soon anniversaries na sabay nating ice-celebrate, at sana matupad natin lahat ng mga plano at pangarap natin.
+
+
+mag-iingat ka po palagi, baby. kumain ka lagi on time, kahit laging tanghali na nagigising, magpahinga kapag pagod ka, at lagi mong tandaan na may taong sobrang proud sa’yo at nagmamahal sa’yo nang buong-buo. mahal na mahal kita, baby.
+
+
+forever grateful for you,
+${senderName}`;
+
+
+  // Add, remove, or reorder photos here. Files go in a folder named "photos".
+  const photos = [
+    { src: "photos/us1.jpg", caption: "Our first picture together." },
+    { src: "photos/us2.jpg", caption: "That silly day." },
+    { src: "photos/us3.jpg", caption: "My favorite." }
+  ];
+
+
+  const surprises = [
+    "You are my favorite person. ♡",
+    "I'm so lucky to have you.",
+    "You make every day brighter.",
+    "I love you more than code can say.",
+    "Every little moment with you turns into my favorite memory. ♡",
+    "Even on the hardest days, thinking of you makes everything feel lighter.",
+    "You're my home, my peace, and my happiest 'what if' that became real.",
+    "Distance can't change a thing. I'd still choose you, every single day.",
+    "Thank you for loving me on my good days and my not-so-good days.",
+    "I'm so proud of you, more than you'll ever know. Keep going, baby.",
+    "Someday we'll look back at all this and smile, because we made it together.",
+    "You're the best part of my day, every day. ♡",
+    "Don't forget to drink water and eat on time, okay? I love you!",
+    "If I could pick again from a million people, it would still be you."
+  ];
+  /* ======================================= */
+
+
+  const $ = id => document.getElementById(id);
+  const music = $("music");
+  let surpriseIndex = 0, typing = false;
+
+
+  $("hintText").textContent = PASSWORD_HINT;
+
+
+  function createHeart() {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = ["♡","♡","💕","💗","🩷"][Math.floor(Math.random() * 5)];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = 14 + Math.random() * 24 + "px";
+    h.style.animationDuration = 8 + Math.random() * 8 + "s";
+    $("heartsLayer").appendChild(h);
+    setTimeout(() => h.remove(), 17000);
+  }
+  for (let i = 0; i < 16; i++) setTimeout(createHeart, i * 300);
+  setInterval(createHeart, 800);
+
+
+  function buildGallery() {
+    $("gallery").innerHTML = "";
+    photos.forEach((p, i) => {
+      const fig = document.createElement("figure");
+      fig.style.setProperty("--tilt", (i % 2 ? 2 : -2) + "deg");
+      const img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.caption;
+      img.onerror = () => { img.alt = "Add photo: " + p.src; };
+      const cap = document.createElement("figcaption");
+      cap.textContent = p.caption;
+      fig.append(img, cap);
+      $("gallery").appendChild(fig);
+    });
+  }
+
+
+  function typeLetter() {
+    if (typing) return;
+    typing = true;
+    let i = 0;
+    const timer = setInterval(() => {
+      i++;
+      $("letter").innerHTML = letterText.slice(0, i).replace(/\n/g, "<br>") + '<span class="cursor"></span>';
+      if (i >= letterText.length) { clearInterval(timer); typing = false; }
+    }, 35);
+  }
+
+
+  function tryUnlock() {
+    if ($("passwordInput").value.trim().toLowerCase() === PASSWORD.toLowerCase()) {
+      $("lockScreen").classList.add("hidden");
+      $("letterScreen").classList.remove("hidden");
+      $("letterScreen").classList.add("fade-in");
+      buildGallery();
+      typeLetter();
+      music.volume = 0.35;
+      music.play().then(() => $("musicButton").textContent = "♪ Pause music").catch(() => {});
+    } else {
+      $("error").textContent = "Not quite — try again 💭";
+      $("lockScreen").classList.remove("shake");
+      void $("lockScreen").offsetWidth;
+      $("lockScreen").classList.add("shake");
+    }
+  }
+
+
+  $("unlockButton").addEventListener("click", tryUnlock);
+  $("passwordInput").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+
+
+  $("surpriseButton").addEventListener("click", () => {
+    const s = $("surprise");
+    s.textContent = surprises[surpriseIndex];
+    s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop");
+    surpriseIndex = (surpriseIndex + 1) % surprises.length;
+    for (let i = 0; i < 12; i++) setTimeout(createHeart, i * 90);
+  });
+
+
+  $("musicButton").addEventListener("click", () => {
+    if (music.paused) { music.play(); $("musicButton").textContent = "♪ Pause music"; }
+    else { music.pause(); $("musicButton").textContent = "♪ Play music"; }
+  });
+</script>
+</body>
+</html>
